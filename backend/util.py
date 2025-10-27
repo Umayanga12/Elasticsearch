@@ -9,7 +9,7 @@ def get_es_client(max_retires: int = 1, sleep_time: int = 5) -> Elasticsearch:
     i = 0
     while i < max_retires:
         try:
-            es = Elasticsearch(os.getenv("ES_CLIENT_URL"))
+            es = Elasticsearch("http://localhost:9200/")
             pprint(es.info())
             pprint("Conneted to Elasticsearch Successfully")
             return es
